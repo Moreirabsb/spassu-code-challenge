@@ -275,9 +275,9 @@ function Vendas() {
 
         total: arredondar(
           Number(item.quantidade) *
-            Number(
-              item.preco_unitario
-            )
+          Number(
+            item.preco_unitario
+          )
         ),
       }));
 
@@ -341,14 +341,14 @@ function Vendas() {
       const novoTotal =
         arredondar(
           novaQuantidade *
-            precoUnitario
+          precoUnitario
         );
 
       const novaComissao =
         arredondar(
           novoTotal *
-            (percentualComissao /
-              100)
+          (percentualComissao /
+            100)
         );
 
       novosItens[itemExistenteIndex] = {
@@ -376,8 +376,8 @@ function Vendas() {
       const valorComissao =
         arredondar(
           total *
-            (percentualComissao /
-              100)
+          (percentualComissao /
+            100)
         );
 
       setItens([
@@ -451,13 +451,23 @@ function Vendas() {
         (v) => v.id === vendedor
       );
 
+    // GERA O PRÓXIMO NÚMERO DA NOTA
+    const proximoNumeroNF =
+      list.length > 0
+        ? Math.max(
+          ...list.map((venda) =>
+            Number(venda.numero_nf || 0)
+          )
+        ) + 1
+        : 1;
+
     const dadosVenda = {
       numero_nf: modoEdicao
         ? list.find(
-            (v) =>
-              v.id === vendaEditandoId
-          )?.numero_nf
-        : String(Date.now()),
+          (v) =>
+            v.id === vendaEditandoId
+        )?.numero_nf
+        : proximoNumeroNF,
 
       data_hora:
         new Date().toISOString(),
@@ -679,7 +689,7 @@ function Vendas() {
                         R${" "}
                         {Number(
                           venda.valor_total ||
-                            0
+                          0
                         ).toFixed(2)}
                       </TableCell>
 
@@ -1197,7 +1207,7 @@ function Vendas() {
                     }
                     disabled={
                       itens.length ===
-                        0 ||
+                      0 ||
                       !cliente ||
                       !vendedor
                     }
