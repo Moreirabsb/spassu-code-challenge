@@ -1,7 +1,15 @@
 from decimal import Decimal
 
-def calcular_comissao(quantidade, preco_unitario, percentual):
-    """
-    Calcula o valor da comissão de um item de venda.
-    """
-    return Decimal(quantidade) * Decimal(preco_unitario) * (Decimal(percentual) / 100)
+
+def calcular_comissao(
+    quantidade,
+    preco_unitario,
+    percentual,
+):
+    quantidade = Decimal(str(quantidade))
+
+    preco_unitario = Decimal(str(preco_unitario))
+
+    percentual = Decimal(str(percentual))
+
+    return quantidade * preco_unitario * (percentual / Decimal("100"))

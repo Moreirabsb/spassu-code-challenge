@@ -19,10 +19,13 @@ RUN pip uninstall -y psycopg2 psycopg2-binary || true
 RUN pip install --upgrade pip \
     && pip install --no-cache-dir -r /app/requirements.txt \
     && pip install --no-cache-dir psycopg==3.1.18 \
-    && pip install --no-cache-dir setuptools wheel
+    && pip install --no-cache-dir setuptools wheel \
+    && pip install --no-cache-dir coverage \
+    && pip install --no-cache-dir ruff
 
 COPY src/ /app/src/
 COPY entrypoint.sh /app/entrypoint.sh
+
 RUN chmod +x /app/entrypoint.sh
 
 EXPOSE 8000

@@ -31,9 +31,7 @@ class VendedorSerializer(serializers.ModelSerializer):
 
 
 class ItemVendaSerializer(serializers.ModelSerializer):
-    produto = serializers.PrimaryKeyRelatedField(
-        queryset=Produto.objects.all()
-    )
+    produto = serializers.PrimaryKeyRelatedField(queryset=Produto.objects.all())
 
     produto_nome = serializers.CharField(
         source="produto.descricao",
@@ -62,20 +60,13 @@ class ItemVendaSerializer(serializers.ModelSerializer):
         ]
 
     def get_total(self, obj):
-        return (
-            float(obj.quantidade)
-            * float(obj.preco_unitario)
-        )
+        return float(obj.quantidade) * float(obj.preco_unitario)
 
 
 class VendaSerializer(serializers.ModelSerializer):
-    cliente = serializers.PrimaryKeyRelatedField(
-        queryset=Cliente.objects.all()
-    )
+    cliente = serializers.PrimaryKeyRelatedField(queryset=Cliente.objects.all())
 
-    vendedor = serializers.PrimaryKeyRelatedField(
-        queryset=Vendedor.objects.all()
-    )
+    vendedor = serializers.PrimaryKeyRelatedField(queryset=Vendedor.objects.all())
 
     cliente_nome = serializers.CharField(
         source="cliente.nome",
@@ -87,9 +78,7 @@ class VendaSerializer(serializers.ModelSerializer):
         read_only=True,
     )
 
-    itens = ItemVendaSerializer(
-        many=True
-    )
+    itens = ItemVendaSerializer(many=True)
 
     valor_total = serializers.SerializerMethodField()
 
@@ -111,39 +100,24 @@ class VendaSerializer(serializers.ModelSerializer):
         total = 0
 
         for item in obj.itens.all():
-            total += (
-                float(item.quantidade)
-                * float(item.preco_unitario)
-            )
+            total += float(item.quantidade) * float(item.preco_unitario)
 
         return total
 
     # CREATE
     def create(self, validated_data):
-        itens_data = validated_data.pop(
-            "itens"
-        )
+        itens_data = validated_data.pop("itens")
 
-        venda = Venda.objects.create(
-            **validated_data
-        )
+        venda = Venda.objects.create(**validated_data)
 
         for item_data in itens_data:
             ItemVenda.objects.create(
                 venda=venda,
                 produto=item_data["produto"],
-                quantidade=item_data[
-                    "quantidade"
-                ],
-                preco_unitario=item_data[
-                    "preco_unitario"
-                ],
-                percentual_comissao=item_data[
-                    "percentual_comissao"
-                ],
-                valor_comissao=item_data[
-                    "valor_comissao"
-                ],
+                quantidade=item_data["quantidade"],
+                preco_unitario=item_data["preco_unitario"],
+                percentual_comissao=item_data["percentual_comissao"],
+                valor_comissao=item_data["valor_comissao"],
             )
 
         return venda
@@ -154,10 +128,7 @@ class VendaSerializer(serializers.ModelSerializer):
         instance,
         validated_data,
     ):
-        itens_data = validated_data.pop(
-            "itens",
-            []
-        )
+        itens_data = validated_data.pop("itens", [])
 
         instance.numero_nf = validated_data.get(
             "numero_nf",
@@ -189,18 +160,10 @@ class VendaSerializer(serializers.ModelSerializer):
             ItemVenda.objects.create(
                 venda=instance,
                 produto=item_data["produto"],
-                quantidade=item_data[
-                    "quantidade"
-                ],
-                preco_unitario=item_data[
-                    "preco_unitario"
-                ],
-                percentual_comissao=item_data[
-                    "percentual_comissao"
-                ],
-                valor_comissao=item_data[
-                    "valor_comissao"
-                ],
+                quantidade=item_data["quantidade"],
+                preco_unitario=item_data["preco_unitario"],
+                percentual_comissao=item_data["percentual_comissao"],
+                valor_comissao=item_data["valor_comissao"],
             )
 
         return instance
@@ -209,29 +172,17 @@ class VendaSerializer(serializers.ModelSerializer):
         self,
         instance,
     ):
-        representation = super().to_representation(
-            instance
-        )
+        representation = super().to_representation(instance)
 
-        representation[
-            "cliente"
-        ] = instance.cliente.id
+        representation["cliente"] = instance.cliente.id
 
-        representation[
-            "cliente_nome"
-        ] = instance.cliente.nome
+        representation["cliente_nome"] = instance.cliente.nome
 
-        representation[
-            "vendedor"
-        ] = instance.vendedor.id
+        representation["vendedor"] = instance.vendedor.id
 
-        representation[
-            "vendedor_nome"
-        ] = instance.vendedor.nome
+        representation["vendedor_nome"] = instance.vendedor.nome
 
-        representation[
-            "itens"
-        ] = ItemVendaSerializer(
+        representation["itens"] = ItemVendaSerializer(
             instance.itens.all(),
             many=True,
         ).data
@@ -239,25 +190,19 @@ class VendaSerializer(serializers.ModelSerializer):
         return representation
 
 
-class ParametroComissaoSerializer(
-    serializers.ModelSerializer
-):
+class ParametroComissaoSerializer(serializers.ModelSerializer):
     class Meta:
         model = ParametroComissao
         fields = "__all__"
 
 
-class LogSistemaSerializer(
-    serializers.ModelSerializer
-):
+class LogSistemaSerializer(serializers.ModelSerializer):
     class Meta:
         model = LogSistema
         fields = "__all__"
 
 
-class MetricaSistemaSerializer(
-    serializers.ModelSerializer
-):
+class MetricaSistemaSerializer(serializers.ModelSerializer):
     class Meta:
         model = MetricaSistema
         fields = "__all__"

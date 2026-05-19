@@ -7,6 +7,7 @@ from drf_spectacular.views import (
     SpectacularRedocView,
 )
 
+
 # Página inicial estilizada com cor padrão #00585e
 def home(request):
     html = """
@@ -67,12 +68,15 @@ def home(request):
     """
     return HttpResponse(html)
 
+
 urlpatterns = [
     path("", home, name="home"),  # rota inicial estilizada
     path("admin/", admin.site.urls),
     path("api/", include("vendas.urls")),
     path("", include("django_prometheus.urls")),
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
-    path("swagger/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),
+    path(
+        "swagger/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"
+    ),
     path("redoc/", SpectacularRedocView.as_view(url_name="schema"), name="redoc"),
 ]

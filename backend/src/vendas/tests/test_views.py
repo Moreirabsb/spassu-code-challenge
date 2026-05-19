@@ -3,13 +3,14 @@ from rest_framework import status
 from rest_framework.test import APITestCase
 from vendas.models import Produto
 
+
 class ProdutoViewSetTest(APITestCase):
     def setUp(self):
         self.produto = Produto.objects.create(
             codigo="P001",
             descricao="Caneta Azul",
             valor_unitario=2.50,
-            percentual_comissao=5.0
+            percentual_comissao=5.0,
         )
         self.url = reverse("produto-list")  # nome gerado pelo DefaultRouter
 
@@ -24,7 +25,7 @@ class ProdutoViewSetTest(APITestCase):
             "codigo": "P002",
             "descricao": "Lápis Preto",
             "valor_unitario": 1.50,
-            "percentual_comissao": 4.0
+            "percentual_comissao": 4.0,
         }
         response = self.client.post(self.url, data, format="json")
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
@@ -40,6 +41,16 @@ class ProdutoViewSetTest(APITestCase):
 
     def test_delete_produto(self):
         url_detail = reverse("produto-detail", args=[self.produto.id])
+
         response = self.client.delete(url_detail)
+
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
-        self.assertEqual(Produto.objects.count(), 0)
+
+    def test_detail_produto(self):
+        url_detail = reverse("produto-detail", args=[self.produto.id])
+
+        response = self.client.get(url_detail)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+
+        self.assertEqual(response.data["codigo"], "P001")

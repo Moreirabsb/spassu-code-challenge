@@ -19,6 +19,7 @@ from .serializers import (
     LogSistemaSerializer,
     MetricaSistemaSerializer,
 )
+
 # Importa função de métricas
 from vendas.services.metrics import atualizar_metricas_vendedor
 
@@ -39,25 +40,18 @@ class VendedorViewSet(viewsets.ModelViewSet):
 
 
 class VendaViewSet(viewsets.ModelViewSet):
-    queryset = (
-        Venda.objects
-        .select_related(
-            "cliente",
-            "vendedor",
-        )
-        .prefetch_related(
-            "itens__produto"
-        )
-    )
+    queryset = Venda.objects.select_related(
+        "cliente",
+        "vendedor",
+    ).prefetch_related("itens__produto")
 
     serializer_class = VendaSerializer
 
     def perform_create(self, serializer):
         venda = serializer.save()
 
-        atualizar_metricas_vendedor(
-            venda.vendedor_id
-        )
+        atualizar_metricas_vendedor(venda.vendedor_id)
+
 
 class ItemVendaViewSet(viewsets.ModelViewSet):
     queryset = ItemVenda.objects.all()

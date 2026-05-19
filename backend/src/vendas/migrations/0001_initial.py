@@ -5,91 +5,191 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='Cliente',
+            name="Cliente",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('nome', models.CharField(max_length=100)),
-                ('email', models.EmailField(max_length=254)),
-                ('telefone', models.CharField(max_length=20)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("nome", models.CharField(max_length=100)),
+                ("email", models.EmailField(max_length=254)),
+                ("telefone", models.CharField(max_length=20)),
             ],
         ),
         migrations.CreateModel(
-            name='LogSistema',
+            name="LogSistema",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('data_hora', models.DateTimeField(auto_now_add=True)),
-                ('usuario', models.CharField(max_length=100)),
-                ('acao', models.CharField(max_length=100)),
-                ('entidade_afetada', models.CharField(max_length=100)),
-                ('detalhes', models.TextField()),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("data_hora", models.DateTimeField(auto_now_add=True)),
+                ("usuario", models.CharField(max_length=100)),
+                ("acao", models.CharField(max_length=100)),
+                ("entidade_afetada", models.CharField(max_length=100)),
+                ("detalhes", models.TextField()),
             ],
         ),
         migrations.CreateModel(
-            name='MetricaSistema',
+            name="MetricaSistema",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('data_hora', models.DateTimeField(auto_now_add=True)),
-                ('tipo', models.CharField(max_length=100)),
-                ('valor', models.DecimalField(decimal_places=2, max_digits=10)),
-                ('contexto', models.JSONField(blank=True, null=True)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("data_hora", models.DateTimeField(auto_now_add=True)),
+                ("tipo", models.CharField(max_length=100)),
+                ("valor", models.DecimalField(decimal_places=2, max_digits=10)),
+                ("contexto", models.JSONField(blank=True, null=True)),
             ],
         ),
         migrations.CreateModel(
-            name='ParametroComissao',
+            name="ParametroComissao",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('dia_semana', models.CharField(max_length=20)),
-                ('min_percentual', models.DecimalField(decimal_places=2, max_digits=4)),
-                ('max_percentual', models.DecimalField(decimal_places=2, max_digits=4)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("dia_semana", models.CharField(max_length=20)),
+                ("min_percentual", models.DecimalField(decimal_places=2, max_digits=4)),
+                ("max_percentual", models.DecimalField(decimal_places=2, max_digits=4)),
             ],
         ),
         migrations.CreateModel(
-            name='Produto',
+            name="Produto",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('codigo', models.CharField(max_length=50, unique=True)),
-                ('descricao', models.CharField(max_length=200)),
-                ('valor_unitario', models.DecimalField(decimal_places=2, max_digits=10)),
-                ('percentual_comissao', models.DecimalField(decimal_places=2, max_digits=4)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("codigo", models.CharField(max_length=50, unique=True)),
+                ("descricao", models.CharField(max_length=200)),
+                (
+                    "valor_unitario",
+                    models.DecimalField(decimal_places=2, max_digits=10),
+                ),
+                (
+                    "percentual_comissao",
+                    models.DecimalField(decimal_places=2, max_digits=4),
+                ),
             ],
         ),
         migrations.CreateModel(
-            name='Vendedor',
+            name="Vendedor",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('nome', models.CharField(max_length=100)),
-                ('email', models.EmailField(max_length=254)),
-                ('telefone', models.CharField(max_length=20)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("nome", models.CharField(max_length=100)),
+                ("email", models.EmailField(max_length=254)),
+                ("telefone", models.CharField(max_length=20)),
             ],
         ),
         migrations.CreateModel(
-            name='Venda',
+            name="Venda",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('numero_nf', models.CharField(max_length=50, unique=True)),
-                ('data_hora', models.DateTimeField()),
-                ('cliente', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='vendas.cliente')),
-                ('vendedor', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='vendas.vendedor')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("numero_nf", models.CharField(max_length=50, unique=True)),
+                ("data_hora", models.DateTimeField()),
+                (
+                    "cliente",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="vendas.cliente"
+                    ),
+                ),
+                (
+                    "vendedor",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="vendas.vendedor",
+                    ),
+                ),
             ],
         ),
         migrations.CreateModel(
-            name='ItemVenda',
+            name="ItemVenda",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('quantidade', models.PositiveIntegerField()),
-                ('preco_unitario', models.DecimalField(decimal_places=2, max_digits=10)),
-                ('percentual_comissao', models.DecimalField(decimal_places=2, max_digits=4)),
-                ('valor_comissao', models.DecimalField(decimal_places=2, max_digits=10)),
-                ('produto', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='vendas.produto')),
-                ('venda', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='itens', to='vendas.venda')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("quantidade", models.PositiveIntegerField()),
+                (
+                    "preco_unitario",
+                    models.DecimalField(decimal_places=2, max_digits=10),
+                ),
+                (
+                    "percentual_comissao",
+                    models.DecimalField(decimal_places=2, max_digits=4),
+                ),
+                (
+                    "valor_comissao",
+                    models.DecimalField(decimal_places=2, max_digits=10),
+                ),
+                (
+                    "produto",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="vendas.produto"
+                    ),
+                ),
+                (
+                    "venda",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="itens",
+                        to="vendas.venda",
+                    ),
+                ),
             ],
         ),
     ]
