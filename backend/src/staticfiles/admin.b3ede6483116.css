@@ -1,0 +1,17 @@
+:root {
+    --primary-color: #00585e;
+}
+
+#header {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+#header a:link, #header a:visited {
+    color: #fff;
+}
+
+.module caption {
+    background-color: var(--primary-color);
+    color: #fff;
+}
